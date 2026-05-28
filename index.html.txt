@@ -1,0 +1,1819 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Thanusha Ridmina Travel - Explore the world with unforgettable journeys, premium packages, and adventure of a lifetime.">
+  <meta name="keywords" content="travel, tours, adventure, Maldives, Bali, Paris, Switzerland, Sri Lanka">
+  <title>Thanusha Ridmina Travel | Explore The World</title>
+
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <!-- Google Fonts -->
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;500;600&family=Jost:wght@200;300;400;500&family=Playfair+Display:wght@400;600;700&display=swap" rel="stylesheet">
+
+  <!-- Iconify -->
+  <script src="https://code.iconify.design/iconify-icon/1.0.7/iconify-icon.min.js"></script>
+
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          fontFamily: {
+            heading: ['Cinzel', 'serif'],
+            body: ['Jost', 'sans-serif'],
+            display: ['Playfair Display', 'serif'],
+          },
+          colors: {
+            primary: { 50: '#eff6ff', 100: '#dbeafe', 200: '#bfdbfe', 300: '#93c5fd', 400: '#60a5fa', 500: '#3b82f6', 600: '#2563eb', 700: '#1d4ed8', 800: '#1e40af', 900: '#1e3a8a' },
+            accent: { 50: '#fff7ed', 100: '#ffedd5', 200: '#fed7aa', 300: '#fdba74', 400: '#fb923c', 500: '#f97316', 600: '#ea580c', 700: '#c2410c' },
+            teal: { 400: '#2dd4bf', 500: '#14b8a6', 600: '#0d9488' },
+          }
+        }
+      }
+    }
+  </script>
+
+  <style>
+    /* ==================== BASE STYLES ==================== */
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+
+    ::-webkit-scrollbar { width: 6px; }
+    ::-webkit-scrollbar-track { background: #1a1a2e; }
+    ::-webkit-scrollbar-thumb { background: #60a5fa; border-radius: 3px; }
+    .light-mode ::-webkit-scrollbar-track { background: #f1f5f9; }
+    .light-mode ::-webkit-scrollbar-thumb { background: #3b82f6; }
+
+    /* ==================== GRADIENT BACKGROUNDS ==================== */
+    .bg-hero-gradient {
+      background: linear-gradient(135deg, #0f0c29 0%, #302b63 50%, #24243e 100%);
+    }
+    .bg-gradient-primary {
+      background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    }
+    .bg-gradient-ocean {
+      background: linear-gradient(135deg, #0ea5e9 0%, #06b6d4 50%, #14b8a6 100%);
+    }
+    .bg-gradient-sunset {
+      background: linear-gradient(135deg, #f97316 0%, #ec4899 50%, #8b5cf6 100%);
+    }
+    .bg-gradient-aurora {
+      background: linear-gradient(135deg, #06b6d4 0%, #8b5cf6 100%);
+    }
+
+    /* ==================== GLASS EFFECTS ==================== */
+    .glass-nav {
+      background: rgba(15, 12, 41, 0.85);
+      backdrop-filter: blur(20px);
+      border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+    }
+    .light-mode .glass-nav {
+      background: rgba(255, 255, 255, 0.9);
+      border-bottom: 1px solid rgba(0, 0, 0, 0.08);
+    }
+    .glass-card {
+      background: rgba(255, 255, 255, 0.05);
+      backdrop-filter: blur(12px);
+      border: 1px solid rgba(255, 255, 255, 0.1);
+    }
+    .light-mode .glass-card {
+      background: rgba(255, 255, 255, 0.8);
+      border: 1px solid rgba(0, 0, 0, 0.08);
+      box-shadow: 0 4px 24px rgba(0, 0, 0, 0.06);
+    }
+
+    /* ==================== ANIMATIONS ==================== */
+    @keyframes fadeInUp {
+      from { opacity: 0; transform: translateY(40px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    @keyframes fadeInLeft {
+      from { opacity: 0; transform: translateX(-40px); }
+      to { opacity: 1; transform: translateX(0); }
+    }
+    @keyframes fadeInRight {
+      from { opacity: 0; transform: translateX(40px); }
+      to { opacity: 1; transform: translateX(0); }
+    }
+    @keyframes float {
+      0%, 100% { transform: translateY(0px); }
+      50% { transform: translateY(-20px); }
+    }
+    @keyframes pulse-glow {
+      0%, 100% { box-shadow: 0 0 20px rgba(96, 165, 250, 0.3); }
+      50% { box-shadow: 0 0 40px rgba(96, 165, 250, 0.6); }
+    }
+    @keyframes shimmer {
+      0% { background-position: -200% center; }
+      100% { background-position: 200% center; }
+    }
+    @keyframes slideDown {
+      from { opacity: 0; transform: translateY(-10px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    @keyframes scaleIn {
+      from { opacity: 0; transform: scale(0.9); }
+      to { opacity: 1; transform: scale(1); }
+    }
+    @keyframes marquee {
+      0% { transform: translateX(0); }
+      100% { transform: translateX(-50%); }
+    }
+    @keyframes spin-slow {
+      from { transform: rotate(0deg); }
+      to { transform: rotate(360deg); }
+    }
+
+    .animate-fade-up { animation: fadeInUp 0.8s ease-out forwards; }
+    .animate-fade-left { animation: fadeInLeft 0.8s ease-out forwards; }
+    .animate-fade-right { animation: fadeInRight 0.8s ease-out forwards; }
+    .animate-float { animation: float 6s ease-in-out infinite; }
+    .animate-pulse-glow { animation: pulse-glow 3s ease-in-out infinite; }
+    .animate-slide-down { animation: slideDown 0.3s ease-out forwards; }
+    .animate-scale-in { animation: scaleIn 0.4s ease-out forwards; }
+    .animate-spin-slow { animation: spin-slow 20s linear infinite; }
+    .animate-shimmer {
+      background: linear-gradient(90deg, transparent, rgba(255,255,255,0.3), transparent);
+      background-size: 200% 100%;
+      animation: shimmer 3s ease-in-out infinite;
+    }
+
+    /* Scroll reveal */
+    .reveal {
+      opacity: 0;
+      transform: translateY(40px);
+      transition: all 0.8s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+    .reveal.active {
+      opacity: 1;
+      transform: translateY(0);
+    }
+    .reveal-left {
+      opacity: 0;
+      transform: translateX(-40px);
+      transition: all 0.8s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+    .reveal-left.active {
+      opacity: 1;
+      transform: translateX(0);
+    }
+    .reveal-right {
+      opacity: 0;
+      transform: translateX(40px);
+      transition: all 0.8s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+    .reveal-right.active {
+      opacity: 1;
+      transform: translateX(0);
+    }
+    .reveal-scale {
+      opacity: 0;
+      transform: scale(0.9);
+      transition: all 0.8s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+    .reveal-scale.active {
+      opacity: 1;
+      transform: scale(1);
+    }
+
+    /* ==================== BUTTON STYLES ==================== */
+    .btn-primary {
+      background: linear-gradient(135deg, #3b82f6, #8b5cf6);
+      color: white;
+      padding: 14px 36px;
+      border-radius: 50px;
+      font-family: 'Jost', sans-serif;
+      font-weight: 500;
+      font-size: 0.85rem;
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+      transition: all 0.4s ease;
+      position: relative;
+      overflow: hidden;
+      border: none;
+      cursor: pointer;
+    }
+    .btn-primary::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(135deg, #8b5cf6, #ec4899);
+      opacity: 0;
+      transition: opacity 0.4s ease;
+      border-radius: 50px;
+    }
+    .btn-primary:hover::before { opacity: 1; }
+    .btn-primary:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 10px 40px rgba(139, 92, 246, 0.4);
+    }
+    .btn-primary span { position: relative; z-index: 1; }
+
+    .btn-outline {
+      background: transparent;
+      color: #60a5fa;
+      padding: 12px 32px;
+      border-radius: 50px;
+      font-family: 'Jost', sans-serif;
+      font-weight: 500;
+      font-size: 0.8rem;
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+      border: 1px solid rgba(96, 165, 250, 0.4);
+      transition: all 0.4s ease;
+      cursor: pointer;
+    }
+    .btn-outline:hover {
+      background: rgba(96, 165, 250, 0.1);
+      border-color: #60a5fa;
+      transform: translateY(-2px);
+    }
+    .light-mode .btn-outline {
+      color: #2563eb;
+      border-color: rgba(37, 99, 235, 0.3);
+    }
+    .light-mode .btn-outline:hover {
+      background: rgba(37, 99, 235, 0.08);
+      border-color: #2563eb;
+    }
+
+    /* ==================== CARD STYLES ==================== */
+    .destination-card {
+      transition: all 0.6s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+    .destination-card:hover {
+      transform: translateY(-12px);
+    }
+    .destination-card:hover .card-image {
+      transform: scale(1.1);
+    }
+    .destination-card:hover .card-overlay {
+      opacity: 1;
+    }
+
+    .package-card {
+      transition: all 0.6s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+    .package-card:hover {
+      transform: translateY(-8px);
+    }
+    .package-card:hover .package-glow {
+      opacity: 1;
+    }
+
+    /* ==================== GALLERY ==================== */
+    .gallery-item {
+      overflow: hidden;
+      border-radius: 8px;
+      cursor: pointer;
+      transition: all 0.5s ease;
+    }
+    .gallery-item:hover {
+      transform: scale(1.03);
+      z-index: 10;
+    }
+    .gallery-item:hover img {
+      transform: scale(1.15);
+    }
+    .gallery-item:hover .gallery-overlay {
+      opacity: 1;
+    }
+    .gallery-item img {
+      transition: transform 0.7s ease;
+    }
+
+    /* ==================== HERO CAROUSEL ==================== */
+    .hero-slide {
+      position: absolute;
+      inset: 0;
+      opacity: 0;
+      transition: opacity 1.5s ease;
+    }
+    .hero-slide.active {
+      opacity: 1;
+    }
+
+    /* ==================== TESTIMONIAL SLIDER ==================== */
+    .testimonial-track {
+      transition: transform 0.6s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+
+    /* ==================== MODAL ==================== */
+    .modal-backdrop {
+      background: rgba(0, 0, 0, 0.7);
+      backdrop-filter: blur(8px);
+    }
+
+    /* ==================== LIGHT MODE OVERRIDES ==================== */
+    .light-mode {
+      --bg-primary: #ffffff;
+      --bg-secondary: #f8fafc;
+      --text-primary: #0f172a;
+      --text-secondary: #475569;
+      --text-muted: #94a3b8;
+    }
+    html:not(.light-mode) {
+      --bg-primary: #0a0a1a;
+      --bg-secondary: #111128;
+      --text-primary: #ffffff;
+      --text-secondary: #cbd5e1;
+      --text-muted: #64748b;
+    }
+
+    /* ==================== CUSTOM CURSOR TRAIL ==================== */
+    .cursor-dot {
+      width: 8px; height: 8px;
+      background: #60a5fa;
+      border-radius: 50%;
+      position: fixed;
+      pointer-events: none;
+      z-index: 9999;
+      transition: transform 0.1s ease;
+      mix-blend-mode: difference;
+    }
+
+    /* ==================== NAV ACTIVE INDICATOR ==================== */
+    .nav-link {
+      position: relative;
+    }
+    .nav-link::after {
+      content: '';
+      position: absolute;
+      bottom: -4px;
+      left: 50%;
+      width: 0;
+      height: 2px;
+      background: linear-gradient(90deg, #3b82f6, #8b5cf6);
+      transition: all 0.3s ease;
+      transform: translateX(-50%);
+    }
+    .nav-link:hover::after,
+    .nav-link.active::after {
+      width: 100%;
+    }
+
+    /* ==================== COUNTER ANIMATION ==================== */
+    .stat-number {
+      background: linear-gradient(135deg, #60a5fa, #a78bfa);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+    .light-mode .stat-number {
+      background: linear-gradient(135deg, #2563eb, #7c3aed);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+
+    /* ==================== SECTION DIVIDER ==================== */
+    .section-divider {
+      width: 60px;
+      height: 3px;
+      background: linear-gradient(90deg, #3b82f6, #8b5cf6, #ec4899);
+      border-radius: 2px;
+    }
+
+    /* ==================== TOAST NOTIFICATION ==================== */
+    .toast {
+      animation: slideDown 0.4s ease-out forwards;
+    }
+    .toast.hide {
+      animation: fadeInUp 0.3s ease-in reverse forwards;
+    }
+  </style>
+</head>
+
+<body class="bg-[#0a0a1a] text-white font-body transition-colors duration-500">
+
+  <!-- ==================== CURSOR DOT ==================== -->
+  <div class="cursor-dot hidden lg:block" id="cursorDot"></div>
+
+  <!-- ==================== NAVIGATION ==================== -->
+  <nav id="navbar" class="glass-nav fixed top-0 left-0 right-0 z-50 transition-all duration-500">
+    <div class="max-w-7xl mx-auto px-6 h-20 flex items-center justify-between">
+      <!-- Logo -->
+      <a href="#hero" class="flex items-center gap-3 group">
+        <div class="w-10 h-10 rounded-full bg-gradient-ocean flex items-center justify-center text-white font-heading text-lg font-semibold group-hover:scale-110 transition-transform duration-300">T</div>
+        <div>
+          <span class="font-heading text-sm tracking-[0.15em] text-white dark-mode-text">THANUSHA</span>
+          <span class="block text-[9px] tracking-[0.3em] text-slate-400 uppercase">Ridmina Travel</span>
+        </div>
+      </a>
+
+      <!-- Desktop Nav -->
+      <div class="hidden lg:flex items-center gap-8">
+        <a href="#hero" class="nav-link text-xs tracking-[0.2em] uppercase text-slate-300 hover:text-white transition-colors duration-300">Home</a>
+        <a href="#destinations" class="nav-link text-xs tracking-[0.2em] uppercase text-slate-300 hover:text-white transition-colors duration-300">Destinations</a>
+        <a href="#packages" class="nav-link text-xs tracking-[0.2em] uppercase text-slate-300 hover:text-white transition-colors duration-300">Packages</a>
+        <a href="#gallery" class="nav-link text-xs tracking-[0.2em] uppercase text-slate-300 hover:text-white transition-colors duration-300">Gallery</a>
+        <a href="#about" class="nav-link text-xs tracking-[0.2em] uppercase text-slate-300 hover:text-white transition-colors duration-300">About</a>
+        <a href="#contact" class="nav-link text-xs tracking-[0.2em] uppercase text-slate-300 hover:text-white transition-colors duration-300">Contact</a>
+      </div>
+
+      <!-- Right Actions -->
+      <div class="flex items-center gap-4">
+        <!-- Dark/Light Toggle -->
+        <button id="themeToggle" class="w-10 h-10 rounded-full glass-card flex items-center justify-center hover:scale-110 transition-all duration-300" aria-label="Toggle theme">
+          <iconify-icon icon="ph:moon-stars-fill" class="text-lg text-slate-300 theme-icon-dark"></iconify-icon>
+          <iconify-icon icon="ph:sun-fill" class="text-lg text-amber-400 theme-icon-light hidden"></iconify-icon>
+        </button>
+
+        <!-- Book Now CTA -->
+        <button onclick="openBookingModal()" class="hidden md:block btn-primary text-xs !py-3 !px-6">
+          <span>Book Now</span>
+        </button>
+
+        <!-- Mobile Menu Toggle -->
+        <button id="mobileMenuBtn" class="lg:hidden w-10 h-10 rounded-full glass-card flex flex-col items-center justify-center gap-1.5" aria-label="Menu">
+          <span class="w-5 h-px bg-white transition-all duration-300 hamburger-line-1"></span>
+          <span class="w-5 h-px bg-white transition-all duration-300 hamburger-line-2"></span>
+          <span class="w-3 h-px bg-white transition-all duration-300 hamburger-line-3"></span>
+        </button>
+      </div>
+    </div>
+
+    <!-- Mobile Menu -->
+    <div id="mobileMenu" class="lg:hidden hidden">
+      <div class="px-6 py-8 space-y-4 border-t border-white/10">
+        <a href="#hero" class="block text-sm tracking-[0.2em] uppercase text-slate-300 hover:text-white transition-colors py-2 mobile-nav-link">Home</a>
+        <a href="#destinations" class="block text-sm tracking-[0.2em] uppercase text-slate-300 hover:text-white transition-colors py-2 mobile-nav-link">Destinations</a>
+        <a href="#packages" class="block text-sm tracking-[0.2em] uppercase text-slate-300 hover:text-white transition-colors py-2 mobile-nav-link">Packages</a>
+        <a href="#gallery" class="block text-sm tracking-[0.2em] uppercase text-slate-300 hover:text-white transition-colors py-2 mobile-nav-link">Gallery</a>
+        <a href="#about" class="block text-sm tracking-[0.2em] uppercase text-slate-300 hover:text-white transition-colors py-2 mobile-nav-link">About</a>
+        <a href="#contact" class="block text-sm tracking-[0.2em] uppercase text-slate-300 hover:text-white transition-colors py-2 mobile-nav-link">Contact</a>
+        <button onclick="openBookingModal()" class="btn-primary w-full mt-4 text-xs"><span>Book Now</span></button>
+      </div>
+    </div>
+  </nav>
+
+  <!-- ==================== HERO SECTION ==================== -->
+  <section id="hero" class="relative min-h-screen flex items-center justify-center overflow-hidden">
+    <!-- Background Slides -->
+    <div class="absolute inset-0">
+      <div class="hero-slide active" id="slide-0">
+        <img src="https://picsum.photos/seed/tropical-beach/1920/1080.jpg" alt="Tropical Beach" class="w-full h-full object-cover">
+      </div>
+      <div class="hero-slide" id="slide-1">
+        <img src="https://picsum.photos/seed/mountain-peaks/1920/1080.jpg" alt="Mountain Peaks" class="w-full h-full object-cover">
+      </div>
+      <div class="hero-slide" id="slide-2">
+        <img src="https://picsum.photos/seed/paris-city/1920/1080.jpg" alt="Paris City" class="w-full h-full object-cover">
+      </div>
+      <div class="hero-slide" id="slide-3">
+        <img src="https://picsum.photos/seed/underwater-coral/1920/1080.jpg" alt="Underwater Coral" class="w-full h-full object-cover">
+      </div>
+      <!-- Overlay -->
+      <div class="absolute inset-0 bg-gradient-to-b from-[#0a0a1a]/70 via-[#0a0a1a]/50 to-[#0a0a1a]"></div>
+    </div>
+
+    <!-- Floating Decorative Elements -->
+    <div class="absolute top-1/4 left-10 w-64 h-64 rounded-full bg-blue-500/10 blur-[100px] animate-float"></div>
+    <div class="absolute bottom-1/4 right-10 w-80 h-80 rounded-full bg-purple-500/10 blur-[120px] animate-float" style="animation-delay: -3s;"></div>
+    <div class="absolute top-1/2 left-1/2 w-96 h-96 rounded-full bg-teal-500/5 blur-[120px] animate-spin-slow"></div>
+
+    <!-- Hero Content -->
+    <div class="relative z-10 max-w-5xl mx-auto px-6 text-center">
+      <div class="mb-6 animate-fade-up" style="animation-delay: 0.2s;">
+        <span class="inline-flex items-center gap-2 px-5 py-2 rounded-full glass-card text-[11px] tracking-[0.3em] uppercase text-slate-300">
+          <iconify-icon icon="ph:airplane-tilt-fill" class="text-blue-400"></iconify-icon>
+          Your Journey Begins Here
+        </span>
+      </div>
+
+      <h1 class="font-heading text-4xl md:text-6xl lg:text-7xl leading-[0.9] tracking-tight mb-6 animate-fade-up" style="animation-delay: 0.4s;">
+        <span class="block text-white">Explore The World</span>
+        <span class="block mt-2" style="background: linear-gradient(135deg, #60a5fa, #a78bfa, #f472b6); -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text;">With Thanusha Ridmina</span>
+      </h1>
+
+      <p class="text-slate-400 text-lg md:text-xl font-light max-w-2xl mx-auto mb-10 animate-fade-up" style="animation-delay: 0.6s;">
+        Embark on unforgettable journeys across breathtaking destinations. From pristine beaches to majestic mountains, your dream adventure awaits.
+      </p>
+
+      <div class="flex flex-col sm:flex-row items-center justify-center gap-4 animate-fade-up" style="animation-delay: 0.8s;">
+        <button onclick="openBookingModal()" class="btn-primary animate-pulse-glow">
+          <span class="flex items-center gap-2">
+            <iconify-icon icon="ph:compass-fill"></iconify-icon>
+            Book Your Adventure
+          </span>
+        </button>
+        <a href="#destinations" class="btn-outline flex items-center gap-2">
+          <iconify-icon icon="ph:play-fill"></iconify-icon>
+          Explore Destinations
+        </a>
+      </div>
+
+      <!-- Slide Indicators -->
+      <div class="flex items-center justify-center gap-3 mt-14 animate-fade-up" style="animation-delay: 1s;">
+        <button class="slide-dot w-8 h-1 rounded-full bg-white/80 transition-all duration-300" data-slide="0"></button>
+        <button class="slide-dot w-4 h-1 rounded-full bg-white/30 transition-all duration-300" data-slide="1"></button>
+        <button class="slide-dot w-4 h-1 rounded-full bg-white/30 transition-all duration-300" data-slide="2"></button>
+        <button class="slide-dot w-4 h-1 rounded-full bg-white/30 transition-all duration-300" data-slide="3"></button>
+      </div>
+    </div>
+
+    <!-- Scroll Indicator -->
+    <div class="absolute bottom-8 left-1/2 -translate-x-1/2 flex flex-col items-center gap-2 animate-fade-up" style="animation-delay: 1.2s;">
+      <span class="text-[9px] tracking-[0.3em] uppercase text-slate-500">Scroll</span>
+      <div class="w-px h-8 bg-gradient-to-b from-slate-500 to-transparent"></div>
+    </div>
+  </section>
+
+  <!-- ==================== STATS BAR ==================== -->
+  <section class="relative py-12 border-y border-white/5">
+    <div class="max-w-6xl mx-auto px-6">
+      <div class="grid grid-cols-2 md:grid-cols-4 gap-8 text-center">
+        <div class="reveal" style="transition-delay: 0.1s;">
+          <div class="stat-number text-3xl md:text-4xl font-heading font-semibold" data-count="500">0</div>
+          <p class="text-slate-500 text-xs tracking-[0.2em] uppercase mt-2">Destinations</p>
+        </div>
+        <div class="reveal" style="transition-delay: 0.2s;">
+          <div class="stat-number text-3xl md:text-4xl font-heading font-semibold" data-count="12000">0</div>
+          <p class="text-slate-500 text-xs tracking-[0.2em] uppercase mt-2">Happy Travelers</p>
+        </div>
+        <div class="reveal" style="transition-delay: 0.3s;">
+          <div class="stat-number text-3xl md:text-4xl font-heading font-semibold" data-count="98">0</div>
+          <p class="text-slate-500 text-xs tracking-[0.2em] uppercase mt-2">Satisfaction %</p>
+        </div>
+        <div class="reveal" style="transition-delay: 0.4s;">
+          <div class="stat-number text-3xl md:text-4xl font-heading font-semibold" data-count="15">0</div>
+          <p class="text-slate-500 text-xs tracking-[0.2em] uppercase mt-2">Years Experience</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== POPULAR DESTINATIONS ==================== -->
+  <section id="destinations" class="relative py-24 overflow-hidden">
+    <!-- BG Glow -->
+    <div class="absolute top-0 right-0 w-96 h-96 bg-blue-500/5 rounded-full blur-[120px]"></div>
+    <div class="absolute bottom-0 left-0 w-96 h-96 bg-purple-500/5 rounded-full blur-[120px]"></div>
+
+    <div class="max-w-7xl mx-auto px-6">
+      <!-- Section Header -->
+      <div class="text-center mb-16">
+        <span class="reveal text-[11px] tracking-[0.3em] uppercase text-blue-400 font-medium">Discover</span>
+        <h2 class="reveal font-heading text-3xl md:text-4xl tracking-wide mt-3" style="transition-delay: 0.1s;">Popular Destinations</h2>
+        <div class="reveal section-divider mx-auto mt-6" style="transition-delay: 0.2s;"></div>
+        <p class="reveal text-slate-400 font-light max-w-xl mx-auto mt-6" style="transition-delay: 0.3s;">
+          Hand-picked paradises waiting to be explored. Each destination tells its own extraordinary story.
+        </p>
+      </div>
+
+      <!-- Destination Cards -->
+      <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
+        <!-- Maldives -->
+        <div class="destination-card reveal-scale glass-card rounded-2xl overflow-hidden group" style="transition-delay: 0.1s;">
+          <div class="relative h-64 overflow-hidden">
+            <img src="https://picsum.photos/seed/maldives-resort/600/400.jpg" alt="Maldives" class="card-image w-full h-full object-cover transition-transform duration-700">
+            <div class="card-overlay absolute inset-0 bg-gradient-to-t from-black/80 via-transparent to-transparent opacity-0 transition-opacity duration-500 flex items-end p-6">
+              <span class="btn-outline !text-white !border-white/30 text-[10px] !py-2 !px-4">View Details</span>
+            </div>
+            <div class="absolute top-4 right-4 px-3 py-1 rounded-full bg-gradient-ocean text-[10px] font-medium tracking-wider uppercase text-white">Popular</div>
+          </div>
+          <div class="p-6">
+            <div class="flex items-center justify-between mb-3">
+              <h3 class="font-heading text-lg">Maldives</h3>
+              <div class="flex items-center gap-1">
+                <iconify-icon icon="ph:star-fill" class="text-amber-400 text-sm"></iconify-icon>
+                <span class="text-sm text-slate-400">4.9</span>
+              </div>
+            </div>
+            <p class="text-slate-400 font-light text-sm leading-relaxed mb-4">Crystal-clear waters, overwater villas, and endless serenity in the Indian Ocean paradise.</p>
+            <div class="flex items-center justify-between">
+              <span class="text-blue-400 font-medium text-sm">From $1,299</span>
+              <span class="text-slate-500 text-xs flex items-center gap-1">
+                <iconify-icon icon="ph:clock"></iconify-icon> 5 Days
+              </span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Bali -->
+        <div class="destination-card reveal-scale glass-card rounded-2xl overflow-hidden group" style="transition-delay: 0.2s;">
+          <div class="relative h-64 overflow-hidden">
+            <img src="https://picsum.photos/seed/bali-temple-rice/600/400.jpg" alt="Bali" class="card-image w-full h-full object-cover transition-transform duration-700">
+            <div class="card-overlay absolute inset-0 bg-gradient-to-t from-black/80 via-transparent to-transparent opacity-0 transition-opacity duration-500 flex items-end p-6">
+              <span class="btn-outline !text-white !border-white/30 text-[10px] !py-2 !px-4">View Details</span>
+            </div>
+            <div class="absolute top-4 right-4 px-3 py-1 rounded-full bg-gradient-sunset text-[10px] font-medium tracking-wider uppercase text-white">Trending</div>
+          </div>
+          <div class="p-6">
+            <div class="flex items-center justify-between mb-3">
+              <h3 class="font-heading text-lg">Bali</h3>
+              <div class="flex items-center gap-1">
+                <iconify-icon icon="ph:star-fill" class="text-amber-400 text-sm"></iconify-icon>
+                <span class="text-sm text-slate-400">4.8</span>
+              </div>
+            </div>
+            <p class="text-slate-400 font-light text-sm leading-relaxed mb-4">Ancient temples, lush rice terraces, and vibrant culture in the Island of the Gods.</p>
+            <div class="flex items-center justify-between">
+              <span class="text-blue-400 font-medium text-sm">From $899</span>
+              <span class="text-slate-500 text-xs flex items-center gap-1">
+                <iconify-icon icon="ph:clock"></iconify-icon> 7 Days
+              </span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Paris -->
+        <div class="destination-card reveal-scale glass-card rounded-2xl overflow-hidden group" style="transition-delay: 0.3s;">
+          <div class="relative h-64 overflow-hidden">
+            <img src="https://picsum.photos/seed/paris-eiffel-sunset/600/400.jpg" alt="Paris" class="card-image w-full h-full object-cover transition-transform duration-700">
+            <div class="card-overlay absolute inset-0 bg-gradient-to-t from-black/80 via-transparent to-transparent opacity-0 transition-opacity duration-500 flex items-end p-6">
+              <span class="btn-outline !text-white !border-white/30 text-[10px] !py-2 !px-4">View Details</span>
+            </div>
+            <div class="absolute top-4 right-4 px-3 py-1 rounded-full bg-gradient-aurora text-[10px] font-medium tracking-wider uppercase text-white">Romantic</div>
+          </div>
+          <div class="p-6">
+            <div class="flex items-center justify-between mb-3">
+              <h3 class="font-heading text-lg">Paris</h3>
+              <div class="flex items-center gap-1">
+                <iconify-icon icon="ph:star-fill" class="text-amber-400 text-sm"></iconify-icon>
+                <span class="text-sm text-slate-400">4.7</span>
+              </div>
+            </div>
+            <p class="text-slate-400 font-light text-sm leading-relaxed mb-4">The City of Light dazzles with iconic landmarks, world-class cuisine, and timeless romance.</p>
+            <div class="flex items-center justify-between">
+              <span class="text-blue-400 font-medium text-sm">From $1,499</span>
+              <span class="text-slate-500 text-xs flex items-center gap-1">
+                <iconify-icon icon="ph:clock"></iconify-icon> 6 Days
+              </span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Switzerland -->
+        <div class="destination-card reveal-scale glass-card rounded-2xl overflow-hidden group" style="transition-delay: 0.15s;">
+          <div class="relative h-64 overflow-hidden">
+            <img src="https://picsum.photos/seed/swiss-alps-lake/600/400.jpg" alt="Switzerland" class="card-image w-full h-full object-cover transition-transform duration-700">
+            <div class="card-overlay absolute inset-0 bg-gradient-to-t from-black/80 via-transparent to-transparent opacity-0 transition-opacity duration-500 flex items-end p-6">
+              <span class="btn-outline !text-white !border-white/30 text-[10px] !py-2 !px-4">View Details</span>
+            </div>
+          </div>
+          <div class="p-6">
+            <div class="flex items-center justify-between mb-3">
+              <h3 class="font-heading text-lg">Switzerland</h3>
+              <div class="flex items-center gap-1">
+                <iconify-icon icon="ph:star-fill" class="text-amber-400 text-sm"></iconify-icon>
+                <span class="text-sm text-slate-400">4.9</span>
+              </div>
+            </div>
+            <p class="text-slate-400 font-light text-sm leading-relaxed mb-4">Majestic Alps, pristine lakes, and charming villages nestled in nature's grandest canvas.</p>
+            <div class="flex items-center justify-between">
+              <span class="text-blue-400 font-medium text-sm">From $1,899</span>
+              <span class="text-slate-500 text-xs flex items-center gap-1">
+                <iconify-icon icon="ph:clock"></iconify-icon> 8 Days
+              </span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Sri Lanka -->
+        <div class="destination-card reveal-scale glass-card rounded-2xl overflow-hidden group" style="transition-delay: 0.25s;">
+          <div class="relative h-64 overflow-hidden">
+            <img src="https://picsum.photos/seed/srilanka-tea-hills/600/400.jpg" alt="Sri Lanka" class="card-image w-full h-full object-cover transition-transform duration-700">
+            <div class="card-overlay absolute inset-0 bg-gradient-to-t from-black/80 via-transparent to-transparent opacity-0 transition-opacity duration-500 flex items-end p-6">
+              <span class="btn-outline !text-white !border-white/30 text-[10px] !py-2 !px-4">View Details</span>
+            </div>
+            <div class="absolute top-4 right-4 px-3 py-1 rounded-full bg-gradient-ocean text-[10px] font-medium tracking-wider uppercase text-white">Best Value</div>
+          </div>
+          <div class="p-6">
+            <div class="flex items-center justify-between mb-3">
+              <h3 class="font-heading text-lg">Sri Lanka</h3>
+              <div class="flex items-center gap-1">
+                <iconify-icon icon="ph:star-fill" class="text-amber-400 text-sm"></iconify-icon>
+                <span class="text-sm text-slate-400">4.8</span>
+              </div>
+            </div>
+            <p class="text-slate-400 font-light text-sm leading-relaxed mb-4">A tropical gem rich in heritage, wildlife, golden beaches, and warm hospitality.</p>
+            <div class="flex items-center justify-between">
+              <span class="text-blue-400 font-medium text-sm">From $699</span>
+              <span class="text-slate-500 text-xs flex items-center gap-1">
+                <iconify-icon icon="ph:clock"></iconify-icon> 10 Days
+              </span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Japan -->
+        <div class="destination-card reveal-scale glass-card rounded-2xl overflow-hidden group" style="transition-delay: 0.35s;">
+          <div class="relative h-64 overflow-hidden">
+            <img src="https://picsum.photos/seed/japan-cherry-blossom/600/400.jpg" alt="Japan" class="card-image w-full h-full object-cover transition-transform duration-700">
+            <div class="card-overlay absolute inset-0 bg-gradient-to-t from-black/80 via-transparent to-transparent opacity-0 transition-opacity duration-500 flex items-end p-6">
+              <span class="btn-outline !text-white !border-white/30 text-[10px] !py-2 !px-4">View Details</span>
+            </div>
+            <div class="absolute top-4 right-4 px-3 py-1 rounded-full bg-gradient-sunset text-[10px] font-medium tracking-wider uppercase text-white">New</div>
+          </div>
+          <div class="p-6">
+            <div class="flex items-center justify-between mb-3">
+              <h3 class="font-heading text-lg">Japan</h3>
+              <div class="flex items-center gap-1">
+                <iconify-icon icon="ph:star-fill" class="text-amber-400 text-sm"></iconify-icon>
+                <span class="text-sm text-slate-400">4.9</span>
+              </div>
+            </div>
+            <p class="text-slate-400 font-light text-sm leading-relaxed mb-4">Where ancient tradition meets futuristic innovation in a land of breathtaking contrasts.</p>
+            <div class="flex items-center justify-between">
+              <span class="text-blue-400 font-medium text-sm">From $1,599</span>
+              <span class="text-slate-500 text-xs flex items-center gap-1">
+                <iconify-icon icon="ph:clock"></iconify-icon> 9 Days
+              </span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== TRAVEL PACKAGES ==================== -->
+  <section id="packages" class="relative py-24 overflow-hidden">
+    <div class="absolute inset-0 bg-gradient-to-b from-transparent via-blue-950/10 to-transparent"></div>
+    <div class="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[600px] h-[600px] bg-purple-500/5 rounded-full blur-[150px]"></div>
+
+    <div class="max-w-7xl mx-auto px-6 relative z-10">
+      <!-- Section Header -->
+      <div class="text-center mb-16">
+        <span class="reveal text-[11px] tracking-[0.3em] uppercase text-teal-400 font-medium">Packages</span>
+        <h2 class="reveal font-heading text-3xl md:text-4xl tracking-wide mt-3" style="transition-delay: 0.1s;">Curated Travel Packages</h2>
+        <div class="reveal section-divider mx-auto mt-6" style="transition-delay: 0.2s;"></div>
+        <p class="reveal text-slate-400 font-light max-w-xl mx-auto mt-6" style="transition-delay: 0.3s;">
+          All-inclusive packages designed for every type of traveler. Premium experiences at unbeatable value.
+        </p>
+      </div>
+
+      <!-- Package Cards -->
+      <div class="grid md:grid-cols-3 gap-8">
+        <!-- Silver Package -->
+        <div class="package-card reveal glass-card rounded-2xl p-8 relative overflow-hidden group" style="transition-delay: 0.1s;">
+          <div class="package-glow absolute -top-20 -right-20 w-40 h-40 bg-slate-400/10 rounded-full blur-[80px] opacity-0 transition-opacity duration-500"></div>
+          <div class="relative z-10">
+            <div class="w-14 h-14 rounded-2xl bg-slate-500/20 flex items-center justify-center mb-6">
+              <iconify-icon icon="ph:compass-fill" class="text-2xl text-slate-400"></iconify-icon>
+            </div>
+            <h3 class="font-heading text-xl mb-1">Explorer</h3>
+            <p class="text-slate-500 text-xs tracking-[0.2em] uppercase mb-6">Silver Package</p>
+            <div class="mb-6">
+              <span class="text-4xl font-heading font-semibold text-white">$899</span>
+              <span class="text-slate-500 text-sm">/person</span>
+            </div>
+            <ul class="space-y-3 mb-8">
+              <li class="flex items-center gap-3 text-sm text-slate-400">
+                <iconify-icon icon="ph:check-circle-fill" class="text-teal-400 text-lg flex-shrink-0"></iconify-icon>
+                5 Days / 4 Nights
+              </li>
+              <li class="flex items-center gap-3 text-sm text-slate-400">
+                <iconify-icon icon="ph:check-circle-fill" class="text-teal-400 text-lg flex-shrink-0"></iconify-icon>
+                3-Star Hotel Accommodation
+              </li>
+              <li class="flex items-center gap-3 text-sm text-slate-400">
+                <iconify-icon icon="ph:check-circle-fill" class="text-teal-400 text-lg flex-shrink-0"></iconify-icon>
+                Daily Breakfast & Dinner
+              </li>
+              <li class="flex items-center gap-3 text-sm text-slate-400">
+                <iconify-icon icon="ph:check-circle-fill" class="text-teal-400 text-lg flex-shrink-0"></iconify-icon>
+                Airport Transfers
+              </li>
+              <li class="flex items-center gap-3 text-sm text-slate-500">
+                <iconify-icon icon="ph:x-circle-fill" class="text-slate-600 text-lg flex-shrink-0"></iconify-icon>
+                Private Tour Guide
+              </li>
+              <li class="flex items-center gap-3 text-sm text-slate-500">
+                <iconify-icon icon="ph:x-circle-fill" class="text-slate-600 text-lg flex-shrink-0"></iconify-icon>
+                Spa & Wellness
+              </li>
+            </ul>
+            <button onclick="openBookingModal('Explorer')" class="btn-outline w-full text-xs">Choose Package</button>
+          </div>
+        </div>
+
+        <!-- Gold Package (Featured) -->
+        <div class="package-card reveal glass-card rounded-2xl p-8 relative overflow-hidden group border border-blue-500/30" style="transition-delay: 0.2s;">
+          <div class="package-glow absolute -top-20 -right-20 w-40 h-40 bg-blue-500/20 rounded-full blur-[80px] opacity-0 transition-opacity duration-500"></div>
+          <div class="absolute top-0 left-0 right-0 h-1 bg-gradient-to-r from-blue-500 via-purple-500 to-pink-500"></div>
+          <div class="absolute top-4 right-4 px-3 py-1 rounded-full bg-gradient-ocean text-[9px] tracking-[0.2em] uppercase text-white font-medium">Most Popular</div>
+          <div class="relative z-10">
+            <div class="w-14 h-14 rounded-2xl bg-blue-500/20 flex items-center justify-center mb-6">
+              <iconify-icon icon="ph:airplane-tilt-fill" class="text-2xl text-blue-400"></iconify-icon>
+            </div>
+            <h3 class="font-heading text-xl mb-1">Adventurer</h3>
+            <p class="text-blue-400 text-xs tracking-[0.2em] uppercase mb-6">Gold Package</p>
+            <div class="mb-6">
+              <span class="text-4xl font-heading font-semibold text-white">$1,499</span>
+              <span class="text-slate-500 text-sm">/person</span>
+            </div>
+            <ul class="space-y-3 mb-8">
+              <li class="flex items-center gap-3 text-sm text-slate-300">
+                <iconify-icon icon="ph:check-circle-fill" class="text-blue-400 text-lg flex-shrink-0"></iconify-icon>
+                7 Days / 6 Nights
+              </li>
+              <li class="flex items-center gap-3 text-sm text-slate-300">
+                <iconify-icon icon="ph:check-circle-fill" class="text-blue-400 text-lg flex-shrink-0"></iconify-icon>
+                4-Star Resort Accommodation
+              </li>
+              <li class="flex items-center gap-3 text-sm text-slate-300">
+                <iconify-icon icon="ph:check-circle-fill" class="text-blue-400 text-lg flex-shrink-0"></iconify-icon>
+                All Meals Included
+              </li>
+              <li class="flex items-center gap-3 text-sm text-slate-300">
+                <iconify-icon icon="ph:check-circle-fill" class="text-blue-400 text-lg flex-shrink-0"></iconify-icon>
+                Airport Transfers & Tours
+              </li>
+              <li class="flex items-center gap-3 text-sm text-slate-300">
+                <iconify-icon icon="ph:check-circle-fill" class="text-blue-400 text-lg flex-shrink-0"></iconify-icon>
+                Private Tour Guide
+              </li>
+              <li class="flex items-center gap-3 text-sm text-slate-500">
+                <iconify-icon icon="ph:x-circle-fill" class="text-slate-600 text-lg flex-shrink-0"></iconify-icon>
+                Spa & Wellness Package
+              </li>
+            </ul>
+            <button onclick="openBookingModal('Adventurer')" class="btn-primary w-full text-xs"><span>Choose Package</span></button>
+          </div>
+        </div>
+
+        <!-- Platinum Package -->
+        <div class="package-card reveal glass-card rounded-2xl p-8 relative overflow-hidden group" style="transition-delay: 0.3s;">
+          <div class="package-glow absolute -top-20 -right-20 w-40 h-40 bg-purple-500/10 rounded-full blur-[80px] opacity-0 transition-opacity duration-500"></div>
+          <div class="absolute top-0 left-0 right-0 h-1 bg-gradient-to-r from-amber-500 via-orange-500 to-red-500"></div>
+          <div class="relative z-10">
+            <div class="w-14 h-14 rounded-2xl bg-amber-500/20 flex items-center justify-center mb-6">
+              <iconify-icon icon="ph:crown-fill" class="text-2xl text-amber-400"></iconify-icon>
+            </div>
+            <h3 class="font-heading text-xl mb-1">Luxury</h3>
+            <p class="text-amber-400 text-xs tracking-[0.2em] uppercase mb-6">Platinum Package</p>
+            <div class="mb-6">
+              <span class="text-4xl font-heading font-semibold text-white">$2,499</span>
+              <span class="text-slate-500 text-sm">/person</span>
+            </div>
+            <ul class="space-y-3 mb-8">
+              <li class="flex items-center gap-3 text-sm text-slate-400">
+                <iconify-icon icon="ph:check-circle-fill" class="text-amber-400 text-lg flex-shrink-0"></iconify-icon>
+                10 Days / 9 Nights
+              </li>
+              <li class="flex items-center gap-3 text-sm text-slate-400">
+                <iconify-icon icon="ph:check-circle-fill" class="text-amber-400 text-lg flex-shrink-0"></iconify-icon>
+                5-Star Luxury Villa
+              </li>
+              <li class="flex items-center gap-3 text-sm text-slate-400">
+                <iconify-icon icon="ph:check-circle-fill" class="text-amber-400 text-lg flex-shrink-0"></iconify-icon>
+                All Meals & Premium Drinks
+              </li>
+              <li class="flex items-center gap-3 text-sm text-slate-400">
+                <iconify-icon icon="ph:check-circle-fill" class="text-amber-400 text-lg flex-shrink-0"></iconify-icon>
+                Private Chauffeur & Yacht
+              </li>
+              <li class="flex items-center gap-3 text-sm text-slate-400">
+                <iconify-icon icon="ph:check-circle-fill" class="text-amber-400 text-lg flex-shrink-0"></iconify-icon>
+                Expert Private Guide
+              </li>
+              <li class="flex items-center gap-3 text-sm text-slate-400">
+                <iconify-icon icon="ph:check-circle-fill" class="text-amber-400 text-lg flex-shrink-0"></iconify-icon>
+                Spa & Wellness Package
+              </li>
+            </ul>
+            <button onclick="openBookingModal('Luxury')" class="btn-outline w-full text-xs !border-amber-500/40 !text-amber-400 hover:!bg-amber-500/10">Choose Package</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== GALLERY ==================== -->
+  <section id="gallery" class="relative py-24 overflow-hidden">
+    <div class="max-w-7xl mx-auto px-6">
+      <!-- Section Header -->
+      <div class="text-center mb-16">
+        <span class="reveal text-[11px] tracking-[0.3em] uppercase text-pink-400 font-medium">Memories</span>
+        <h2 class="reveal font-heading text-3xl md:text-4xl tracking-wide mt-3" style="transition-delay: 0.1s;">Travel Gallery</h2>
+        <div class="reveal section-divider mx-auto mt-6" style="transition-delay: 0.2s;"></div>
+        <p class="reveal text-slate-400 font-light max-w-xl mx-auto mt-6" style="transition-delay: 0.3s;">
+          Glimpses of extraordinary moments captured by our travelers around the world.
+        </p>
+      </div>
+
+      <!-- Gallery Grid -->
+      <div class="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-4">
+        <div class="gallery-item reveal-scale col-span-2 row-span-2 relative" style="transition-delay: 0.1s;">
+          <img src="https://picsum.photos/seed/travel-adventure-hd/800/800.jpg" alt="Adventure" class="w-full h-full object-cover rounded-lg" style="min-height: 300px;">
+          <div class="gallery-overlay absolute inset-0 bg-gradient-to-t from-black/70 via-transparent to-transparent opacity-0 transition-opacity duration-500 rounded-lg flex items-end p-6">
+            <div>
+              <h4 class="font-heading text-lg">Mountain Adventure</h4>
+              <p class="text-slate-300 text-sm font-light">Swiss Alps, Switzerland</p>
+            </div>
+          </div>
+        </div>
+        <div class="gallery-item reveal-scale relative" style="transition-delay: 0.15s;">
+          <img src="https://picsum.photos/seed/beach-sunset-palm/400/400.jpg" alt="Beach Sunset" class="w-full h-48 object-cover rounded-lg">
+          <div class="gallery-overlay absolute inset-0 bg-gradient-to-t from-black/70 via-transparent to-transparent opacity-0 transition-opacity duration-500 rounded-lg flex items-end p-4">
+            <span class="text-sm font-light">Maldives</span>
+          </div>
+        </div>
+        <div class="gallery-item reveal-scale relative" style="transition-delay: 0.2s;">
+          <img src="https://picsum.photos/seed/city-lights-night/400/400.jpg" alt="City Lights" class="w-full h-48 object-cover rounded-lg">
+          <div class="gallery-overlay absolute inset-0 bg-gradient-to-t from-black/70 via-transparent to-transparent opacity-0 transition-opacity duration-500 rounded-lg flex items-end p-4">
+            <span class="text-sm font-light">Paris</span>
+          </div>
+        </div>
+        <div class="gallery-item reveal-scale relative" style="transition-delay: 0.25s;">
+          <img src="https://picsum.photos/seed/temple-ancient-asia/400/400.jpg" alt="Temple" class="w-full h-48 object-cover rounded-lg">
+          <div class="gallery-overlay absolute inset-0 bg-gradient-to-t from-black/70 via-transparent to-transparent opacity-0 transition-opacity duration-500 rounded-lg flex items-end p-4">
+            <span class="text-sm font-light">Bali</span>
+          </div>
+        </div>
+        <div class="gallery-item reveal-scale relative" style="transition-delay: 0.3s;">
+          <img src="https://picsum.photos/seed/underwater-scuba/400/400.jpg" alt="Underwater" class="w-full h-48 object-cover rounded-lg">
+          <div class="gallery-overlay absolute inset-0 bg-gradient-to-t from-black/70 via-transparent to-transparent opacity-0 transition-opacity duration-500 rounded-lg flex items-end p-4">
+            <span class="text-sm font-light">Sri Lanka</span>
+          </div>
+        </div>
+        <div class="gallery-item reveal-scale col-span-2 relative" style="transition-delay: 0.35s;">
+          <img src="https://picsum.photos/seed/northern-lights-aurora/800/400.jpg" alt="Aurora" class="w-full h-48 object-cover rounded-lg">
+          <div class="gallery-overlay absolute inset-0 bg-gradient-to-t from-black/70 via-transparent to-transparent opacity-0 transition-opacity duration-500 rounded-lg flex items-end p-6">
+            <div>
+              <h4 class="font-heading text-lg">Northern Lights</h4>
+              <p class="text-slate-300 text-sm font-light">Iceland</p>
+            </div>
+          </div>
+        </div>
+        <div class="gallery-item reveal-scale relative" style="transition-delay: 0.4s;">
+          <img src="https://picsum.photos/seed/desert-safari-dunes/400/400.jpg" alt="Desert" class="w-full h-48 object-cover rounded-lg">
+          <div class="gallery-overlay absolute inset-0 bg-gradient-to-t from-black/70 via-transparent to-transparent opacity-0 transition-opacity duration-500 rounded-lg flex items-end p-4">
+            <span class="text-sm font-light">Dubai</span>
+          </div>
+        </div>
+        <div class="gallery-item reveal-scale relative" style="transition-delay: 0.45s;">
+          <img src="https://picsum.photos/seed/cherry-blossom-spring/400/400.jpg" alt="Cherry Blossom" class="w-full h-48 object-cover rounded-lg">
+          <div class="gallery-overlay absolute inset-0 bg-gradient-to-t from-black/70 via-transparent to-transparent opacity-0 transition-opacity duration-500 rounded-lg flex items-end p-4">
+            <span class="text-sm font-light">Japan</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== ABOUT SECTION ==================== -->
+  <section id="about" class="relative py-24 overflow-hidden">
+    <div class="absolute inset-0 bg-gradient-to-b from-transparent via-purple-950/10 to-transparent"></div>
+
+    <div class="max-w-7xl mx-auto px-6 relative z-10">
+      <div class="grid lg:grid-cols-2 gap-16 items-center">
+        <!-- Left: Image Composition -->
+        <div class="reveal-left relative">
+          <div class="relative">
+            <img src="https://picsum.photos/seed/travel-couple-beach/600/700.jpg" alt="About Thanusha Ridmina" class="w-full h-[500px] object-cover rounded-2xl grayscale hover:grayscale-0 transition-all duration-700">
+            <div class="absolute -bottom-8 -right-8 w-48 h-48 rounded-2xl overflow-hidden border-4 border-[#0a0a1a] shadow-2xl hidden md:block">
+              <img src="https://picsum.photos/seed/travel-team-office/300/300.jpg" alt="Our Team" class="w-full h-full object-cover">
+            </div>
+            <!-- Experience Badge -->
+            <div class="absolute -top-4 -left-4 glass-card rounded-2xl p-5 text-center animate-float">
+              <div class="stat-number text-3xl font-heading font-semibold">15+</div>
+              <p class="text-slate-400 text-[10px] tracking-[0.2em] uppercase mt-1">Years</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Right: Content -->
+        <div class="reveal-right">
+          <span class="text-[11px] tracking-[0.3em] uppercase text-blue-400 font-medium">About Us</span>
+          <h2 class="font-heading text-3xl md:text-4xl tracking-wide mt-3 mb-6">Thanusha Ridmina Travel</h2>
+          <div class="section-divider mb-8"></div>
+
+          <p class="text-slate-400 font-light leading-relaxed mb-6">
+            Founded with a passion for creating extraordinary travel experiences, Thanusha Ridmina Travel has been transforming dreams into unforgettable journeys for over 15 years. We believe that travel is not just about visiting places — it's about creating stories that last a lifetime.
+          </p>
+          <p class="text-slate-400 font-light leading-relaxed mb-8">
+            Our dedicated team of travel experts crafts personalized itineraries that cater to every traveler's unique desires, ensuring each trip is as remarkable as the destinations themselves.
+          </p>
+
+          <!-- Features -->
+          <div class="grid grid-cols-2 gap-6 mb-8">
+            <div class="flex items-start gap-3">
+              <div class="w-10 h-10 rounded-xl bg-blue-500/20 flex items-center justify-center flex-shrink-0">
+                <iconify-icon icon="ph:shield-check-fill" class="text-blue-400 text-lg"></iconify-icon>
+              </div>
+              <div>
+                <h4 class="font-medium text-sm mb-1">Safe Travel</h4>
+                <p class="text-slate-500 text-xs font-light">Your safety is our priority</p>
+              </div>
+            </div>
+            <div class="flex items-start gap-3">
+              <div class="w-10 h-10 rounded-xl bg-teal-500/20 flex items-center justify-center flex-shrink-0">
+                <iconify-icon icon="ph:wallet-fill" class="text-teal-400 text-lg"></iconify-icon>
+              </div>
+              <div>
+                <h4 class="font-medium text-sm mb-1">Best Prices</h4>
+                <p class="text-slate-500 text-xs font-light">Guaranteed value deals</p>
+              </div>
+            </div>
+            <div class="flex items-start gap-3">
+              <div class="w-10 h-10 rounded-xl bg-purple-500/20 flex items-center justify-center flex-shrink-0">
+                <iconify-icon icon="ph:headset-fill" class="text-purple-400 text-lg"></iconify-icon>
+              </div>
+              <div>
+                <h4 class="font-medium text-sm mb-1">24/7 Support</h4>
+                <p class="text-slate-500 text-xs font-light">Always here for you</p>
+              </div>
+            </div>
+            <div class="flex items-start gap-3">
+              <div class="w-10 h-10 rounded-xl bg-amber-500/20 flex items-center justify-center flex-shrink-0">
+                <iconify-icon icon="ph:heart-fill" class="text-amber-400 text-lg"></iconify-icon>
+              </div>
+              <div>
+                <h4 class="font-medium text-sm mb-1">Passionate Team</h4>
+                <p class="text-slate-500 text-xs font-light">Travel lovers at heart</p>
+              </div>
+            </div>
+          </div>
+
+          <a href="#contact" class="btn-primary inline-block"><span>Get In Touch</span></a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== TESTIMONIALS ==================== -->
+  <section id="testimonials" class="relative py-24 overflow-hidden">
+    <div class="absolute top-0 left-0 w-96 h-96 bg-blue-500/5 rounded-full blur-[120px]"></div>
+    <div class="absolute bottom-0 right-0 w-96 h-96 bg-purple-500/5 rounded-full blur-[120px]"></div>
+
+    <div class="max-w-6xl mx-auto px-6">
+      <!-- Section Header -->
+      <div class="text-center mb-16">
+        <span class="reveal text-[11px] tracking-[0.3em] uppercase text-amber-400 font-medium">Testimonials</span>
+        <h2 class="reveal font-heading text-3xl md:text-4xl tracking-wide mt-3" style="transition-delay: 0.1s;">What Travelers Say</h2>
+        <div class="reveal section-divider mx-auto mt-6" style="transition-delay: 0.2s;"></div>
+      </div>
+
+      <!-- Slider -->
+      <div class="reveal relative" style="transition-delay: 0.3s;">
+        <div class="overflow-hidden rounded-2xl">
+          <div class="testimonial-track flex" id="testimonialTrack">
+            <!-- Testimonial 1 -->
+            <div class="w-full flex-shrink-0 px-4">
+              <div class="glass-card rounded-2xl p-8 md:p-12 text-center max-w-3xl mx-auto">
+                <iconify-icon icon="ph:quotes-fill" class="text-4xl text-blue-400/30 mb-6"></iconify-icon>
+                <p class="text-lg md:text-xl font-light text-slate-300 leading-relaxed mb-8 font-display italic">
+                  "Thanusha Ridmina Travel made our honeymoon in the Maldives absolutely magical. Every detail was perfectly arranged, from the overwater villa to the private dinner on the beach. A dream come true!"
+                </p>
+                <div class="flex items-center justify-center gap-4">
+                  <img src="https://picsum.photos/seed/person-sarah/80/80.jpg" alt="Sarah" class="w-12 h-12 rounded-full object-cover">
+                  <div class="text-left">
+                    <h4 class="font-medium text-sm">Sarah & James</h4>
+                    <p class="text-slate-500 text-xs">Maldives Honeymoon</p>
+                  </div>
+                </div>
+                <div class="flex items-center justify-center gap-1 mt-4">
+                  <iconify-icon icon="ph:star-fill" class="text-amber-400 text-sm"></iconify-icon>
+                  <iconify-icon icon="ph:star-fill" class="text-amber-400 text-sm"></iconify-icon>
+                  <iconify-icon icon="ph:star-fill" class="text-amber-400 text-sm"></iconify-icon>
+                  <iconify-icon icon="ph:star-fill" class="text-amber-400 text-sm"></iconify-icon>
+                  <iconify-icon icon="ph:star-fill" class="text-amber-400 text-sm"></iconify-icon>
+                </div>
+              </div>
+            </div>
+            <!-- Testimonial 2 -->
+            <div class="w-full flex-shrink-0 px-4">
+              <div class="glass-card rounded-2xl p-8 md:p-12 text-center max-w-3xl mx-auto">
+                <iconify-icon icon="ph:quotes-fill" class="text-4xl text-purple-400/30 mb-6"></iconify-icon>
+                <p class="text-lg md:text-xl font-light text-slate-300 leading-relaxed mb-8 font-display italic">
+                  "The Bali package exceeded all expectations. The cultural tours, rice terrace trek, and the sunset temple visits were unforgettable. Thank you for organizing such a perfect trip!"
+                </p>
+                <div class="flex items-center justify-center gap-4">
+                  <img src="https://picsum.photos/seed/person-mike/80/80.jpg" alt="Michael" class="w-12 h-12 rounded-full object-cover">
+                  <div class="text-left">
+                    <h4 class="font-medium text-sm">Michael Chen</h4>
+                    <p class="text-slate-500 text-xs">Bali Adventure</p>
+                  </div>
+                </div>
+                <div class="flex items-center justify-center gap-1 mt-4">
+                  <iconify-icon icon="ph:star-fill" class="text-amber-400 text-sm"></iconify-icon>
+                  <iconify-icon icon="ph:star-fill" class="text-amber-400 text-sm"></iconify-icon>
+                  <iconify-icon icon="ph:star-fill" class="text-amber-400 text-sm"></iconify-icon>
+                  <iconify-icon icon="ph:star-fill" class="text-amber-400 text-sm"></iconify-icon>
+                  <iconify-icon icon="ph:star-fill" class="text-amber-400 text-sm"></iconify-icon>
+                </div>
+              </div>
+            </div>
+            <!-- Testimonial 3 -->
+            <div class="w-full flex-shrink-0 px-4">
+              <div class="glass-card rounded-2xl p-8 md:p-12 text-center max-w-3xl mx-auto">
+                <iconify-icon icon="ph:quotes-fill" class="text-4xl text-teal-400/30 mb-6"></iconify-icon>
+                <p class="text-lg md:text-xl font-light text-slate-300 leading-relaxed mb-8 font-display italic">
+                  "Our family trip to Sri Lanka was the best vacation we've ever had. The kids loved the safari, and the beach was paradise. The team was incredibly responsive and caring throughout."
+                </p>
+                <div class="flex items-center justify-center gap-4">
+                  <img src="https://picsum.photos/seed/person-emma/80/80.jpg" alt="Emma" class="w-12 h-12 rounded-full object-cover">
+                  <div class="text-left">
+                    <h4 class="font-medium text-sm">Emma Rodriguez</h4>
+                    <p class="text-slate-500 text-xs">Sri Lanka Family Trip</p>
+                  </div>
+                </div>
+                <div class="flex items-center justify-center gap-1 mt-4">
+                  <iconify-icon icon="ph:star-fill" class="text-amber-400 text-sm"></iconify-icon>
+                  <iconify-icon icon="ph:star-fill" class="text-amber-400 text-sm"></iconify-icon>
+                  <iconify-icon icon="ph:star-fill" class="text-amber-400 text-sm"></iconify-icon>
+                  <iconify-icon icon="ph:star-fill" class="text-amber-400 text-sm"></iconify-icon>
+                  <iconify-icon icon="ph:star-half-fill" class="text-amber-400 text-sm"></iconify-icon>
+                </div>
+              </div>
+            </div>
+            <!-- Testimonial 4 -->
+            <div class="w-full flex-shrink-0 px-4">
+              <div class="glass-card rounded-2xl p-8 md:p-12 text-center max-w-3xl mx-auto">
+                <iconify-icon icon="ph:quotes-fill" class="text-4xl text-amber-400/30 mb-6"></iconify-icon>
+                <p class="text-lg md:text-xl font-light text-slate-300 leading-relaxed mb-8 font-display italic">
+                  "Switzerland with Thanusha Ridmina was pure luxury. The Alpine views, chocolate tours, and that train ride through the mountains — I'm still dreaming about it. Truly world-class service!"
+                </p>
+                <div class="flex items-center justify-center gap-4">
+                  <img src="https://picsum.photos/seed/person-david/80/80.jpg" alt="David" class="w-12 h-12 rounded-full object-cover">
+                  <div class="text-left">
+                    <h4 class="font-medium text-sm">David Park</h4>
+                    <p class="text-slate-500 text-xs">Switzerland Luxury Tour</p>
+                  </div>
+                </div>
+                <div class="flex items-center justify-center gap-1 mt-4">
+                  <iconify-icon icon="ph:star-fill" class="text-amber-400 text-sm"></iconify-icon>
+                  <iconify-icon icon="ph:star-fill" class="text-amber-400 text-sm"></iconify-icon>
+                  <iconify-icon icon="ph:star-fill" class="text-amber-400 text-sm"></iconify-icon>
+                  <iconify-icon icon="ph:star-fill" class="text-amber-400 text-sm"></iconify-icon>
+                  <iconify-icon icon="ph:star-fill" class="text-amber-400 text-sm"></iconify-icon>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Slider Controls -->
+        <div class="flex items-center justify-center gap-4 mt-8">
+          <button id="prevTestimonial" class="w-12 h-12 rounded-full glass-card flex items-center justify-center hover:scale-110 transition-transform duration-300">
+            <iconify-icon icon="ph:arrow-left" class="text-lg"></iconify-icon>
+          </button>
+          <div class="flex gap-2" id="testimonialDots"></div>
+          <button id="nextTestimonial" class="w-12 h-12 rounded-full glass-card flex items-center justify-center hover:scale-110 transition-transform duration-300">
+            <iconify-icon icon="ph:arrow-right" class="text-lg"></iconify-icon>
+          </button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== CONTACT SECTION ==================== -->
+  <section id="contact" class="relative py-24 overflow-hidden">
+    <div class="absolute inset-0 bg-gradient-to-b from-transparent via-blue-950/10 to-transparent"></div>
+
+    <div class="max-w-7xl mx-auto px-6 relative z-10">
+      <!-- Section Header -->
+      <div class="text-center mb-16">
+        <span class="reveal text-[11px] tracking-[0.3em] uppercase text-teal-400 font-medium">Contact</span>
+        <h2 class="reveal font-heading text-3xl md:text-4xl tracking-wide mt-3" style="transition-delay: 0.1s;">Get In Touch</h2>
+        <div class="reveal section-divider mx-auto mt-6" style="transition-delay: 0.2s;"></div>
+        <p class="reveal text-slate-400 font-light max-w-xl mx-auto mt-6" style="transition-delay: 0.3s;">
+          Ready to start your next adventure? We'd love to hear from you.
+        </p>
+      </div>
+
+      <div class="grid lg:grid-cols-2 gap-12">
+        <!-- Contact Form -->
+        <div class="reveal-left">
+          <form id="contactForm" class="glass-card rounded-2xl p-8 md:p-10 space-y-6">
+            <div>
+              <label class="block text-xs tracking-[0.2em] uppercase text-slate-400 mb-2">Your Name</label>
+              <input type="text" required class="w-full bg-white/5 border border-white/10 rounded-xl px-5 py-3.5 text-sm font-light text-white placeholder-slate-600 focus:outline-none focus:border-blue-500/50 focus:bg-white/10 transition-all duration-300" placeholder="John Doe">
+            </div>
+            <div>
+              <label class="block text-xs tracking-[0.2em] uppercase text-slate-400 mb-2">Email Address</label>
+              <input type="email" required class="w-full bg-white/5 border border-white/10 rounded-xl px-5 py-3.5 text-sm font-light text-white placeholder-slate-600 focus:outline-none focus:border-blue-500/50 focus:bg-white/10 transition-all duration-300" placeholder="john@example.com">
+            </div>
+            <div>
+              <label class="block text-xs tracking-[0.2em] uppercase text-slate-400 mb-2">Your Message</label>
+              <textarea rows="5" required class="w-full bg-white/5 border border-white/10 rounded-xl px-5 py-3.5 text-sm font-light text-white placeholder-slate-600 focus:outline-none focus:border-blue-500/50 focus:bg-white/10 transition-all duration-300 resize-none" placeholder="Tell us about your dream trip..."></textarea>
+            </div>
+            <button type="submit" class="btn-primary w-full"><span class="flex items-center justify-center gap-2"><iconify-icon icon="ph:paper-plane-tilt-fill"></iconify-icon> Send Message</span></button>
+          </form>
+        </div>
+
+        <!-- Contact Info & Map -->
+        <div class="reveal-right space-y-6">
+          <!-- Info Cards -->
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+            <div class="glass-card rounded-xl p-6 text-center hover:scale-105 transition-transform duration-300">
+              <div class="w-12 h-12 rounded-full bg-blue-500/20 flex items-center justify-center mx-auto mb-4">
+                <iconify-icon icon="ph:map-pin-fill" class="text-blue-400 text-xl"></iconify-icon>
+              </div>
+              <h4 class="font-medium text-sm mb-1">Address</h4>
+              <p class="text-slate-500 text-xs font-light">123 Travel Lane, Colombo 07, Sri Lanka</p>
+            </div>
+            <div class="glass-card rounded-xl p-6 text-center hover:scale-105 transition-transform duration-300">
+              <div class="w-12 h-12 rounded-full bg-teal-500/20 flex items-center justify-center mx-auto mb-4">
+                <iconify-icon icon="ph:phone-fill" class="text-teal-400 text-xl"></iconify-icon>
+              </div>
+              <h4 class="font-medium text-sm mb-1">Phone</h4>
+              <p class="text-slate-500 text-xs font-light">+94 77 123 4567</p>
+            </div>
+            <div class="glass-card rounded-xl p-6 text-center hover:scale-105 transition-transform duration-300">
+              <div class="w-12 h-12 rounded-full bg-purple-500/20 flex items-center justify-center mx-auto mb-4">
+                <iconify-icon icon="ph:envelope-fill" class="text-purple-400 text-xl"></iconify-icon>
+              </div>
+              <h4 class="font-medium text-sm mb-1">Email</h4>
+              <p class="text-slate-500 text-xs font-light">hello@thanusharidmina.com</p>
+            </div>
+            <div class="glass-card rounded-xl p-6 text-center hover:scale-105 transition-transform duration-300">
+              <div class="w-12 h-12 rounded-full bg-amber-500/20 flex items-center justify-center mx-auto mb-4">
+                <iconify-icon icon="ph:clock-fill" class="text-amber-400 text-xl"></iconify-icon>
+              </div>
+              <h4 class="font-medium text-sm mb-1">Hours</h4>
+              <p class="text-slate-500 text-xs font-light">Mon-Sat: 9AM - 7PM</p>
+            </div>
+          </div>
+
+          <!-- Social Media -->
+          <div class="glass-card rounded-xl p-6">
+            <h4 class="font-medium text-sm mb-4 text-center">Follow Us</h4>
+            <div class="flex items-center justify-center gap-4">
+              <a href="#" class="w-11 h-11 rounded-full bg-white/5 border border-white/10 flex items-center justify-center hover:bg-blue-500/20 hover:border-blue-500/30 hover:scale-110 transition-all duration-300">
+                <iconify-icon icon="ph:facebook-logo-fill" class="text-lg text-blue-400"></iconify-icon>
+              </a>
+              <a href="#" class="w-11 h-11 rounded-full bg-white/5 border border-white/10 flex items-center justify-center hover:bg-pink-500/20 hover:border-pink-500/30 hover:scale-110 transition-all duration-300">
+                <iconify-icon icon="ph:instagram-logo-fill" class="text-lg text-pink-400"></iconify-icon>
+              </a>
+              <a href="#" class="w-11 h-11 rounded-full bg-white/5 border border-white/10 flex items-center justify-center hover:bg-sky-500/20 hover:border-sky-500/30 hover:scale-110 transition-all duration-300">
+                <iconify-icon icon="ph:twitter-logo-fill" class="text-lg text-sky-400"></iconify-icon>
+              </a>
+              <a href="#" class="w-11 h-11 rounded-full bg-white/5 border border-white/10 flex items-center justify-center hover:bg-red-500/20 hover:border-red-500/30 hover:scale-110 transition-all duration-300">
+                <iconify-icon icon="ph:youtube-logo-fill" class="text-lg text-red-400"></iconify-icon>
+              </a>
+              <a href="#" class="w-11 h-11 rounded-full bg-white/5 border border-white/10 flex items-center justify-center hover:bg-green-500/20 hover:border-green-500/30 hover:scale-110 transition-all duration-300">
+                <iconify-icon icon="ph:whatsapp-logo-fill" class="text-lg text-green-400"></iconify-icon>
+              </a>
+            </div>
+          </div>
+
+          <!-- Google Maps -->
+          <div class="rounded-xl overflow-hidden h-52 border border-white/10">
+            <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d253682.45932537496!2d79.78616399999999!3d6.922064550000001!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x3ae253d10f7a7003%3A0x320b2e4d32d3838d!2sColombo%2C%20Sri%20Lanka!5e0!3m2!1sen!2sus!4v1700000000000!5m2!1sen!2sus" width="100%" height="100%" style="border:0; filter: invert(0.9) hue-rotate(180deg);" allowfullscreen="" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== FOOTER ==================== -->
+  <footer class="relative border-t border-white/5">
+    <div class="max-w-7xl mx-auto px-6 py-16">
+      <div class="grid md:grid-cols-4 gap-12">
+        <!-- Brand -->
+        <div class="md:col-span-1">
+          <div class="flex items-center gap-3 mb-6">
+            <div class="w-10 h-10 rounded-full bg-gradient-ocean flex items-center justify-center text-white font-heading text-lg font-semibold">T</div>
+            <div>
+              <span class="font-heading text-sm tracking-[0.15em]">THANUSHA</span>
+              <span class="block text-[9px] tracking-[0.3em] text-slate-500 uppercase">Ridmina Travel</span>
+            </div>
+          </div>
+          <p class="text-slate-500 text-sm font-light leading-relaxed mb-6">
+            Crafting extraordinary travel experiences since 2009. Your journey, our passion.
+          </p>
+          <div class="flex gap-3">
+            <a href="#" class="w-9 h-9 rounded-full bg-white/5 flex items-center justify-center hover:bg-blue-500/20 transition-colors duration-300">
+              <iconify-icon icon="ph:facebook-logo-fill" class="text-sm text-blue-400"></iconify-icon>
+            </a>
+            <a href="#" class="w-9 h-9 rounded-full bg-white/5 flex items-center justify-center hover:bg-pink-500/20 transition-colors duration-300">
+              <iconify-icon icon="ph:instagram-logo-fill" class="text-sm text-pink-400"></iconify-icon>
+            </a>
+            <a href="#" class="w-9 h-9 rounded-full bg-white/5 flex items-center justify-center hover:bg-sky-500/20 transition-colors duration-300">
+              <iconify-icon icon="ph:twitter-logo-fill" class="text-sm text-sky-400"></iconify-icon>
+            </a>
+            <a href="#" class="w-9 h-9 rounded-full bg-white/5 flex items-center justify-center hover:bg-green-500/20 transition-colors duration-300">
+              <iconify-icon icon="ph:whatsapp-logo-fill" class="text-sm text-green-400"></iconify-icon>
+            </a>
+          </div>
+        </div>
+
+        <!-- Quick Links -->
+        <div>
+          <h4 class="text-xs tracking-[0.2em] uppercase text-slate-400 font-medium mb-6">Quick Links</h4>
+          <ul class="space-y-3">
+            <li><a href="#hero" class="text-slate-500 text-sm font-light hover:text-white transition-colors duration-300">Home</a></li>
+            <li><a href="#destinations" class="text-slate-500 text-sm font-light hover:text-white transition-colors duration-300">Destinations</a></li>
+            <li><a href="#packages" class="text-slate-500 text-sm font-light hover:text-white transition-colors duration-300">Packages</a></li>
+            <li><a href="#gallery" class="text-slate-500 text-sm font-light hover:text-white transition-colors duration-300">Gallery</a></li>
+            <li><a href="#about" class="text-slate-500 text-sm font-light hover:text-white transition-colors duration-300">About Us</a></li>
+            <li><a href="#contact" class="text-slate-500 text-sm font-light hover:text-white transition-colors duration-300">Contact</a></li>
+          </ul>
+        </div>
+
+        <!-- Destinations -->
+        <div>
+          <h4 class="text-xs tracking-[0.2em] uppercase text-slate-400 font-medium mb-6">Top Destinations</h4>
+          <ul class="space-y-3">
+            <li><a href="#" class="text-slate-500 text-sm font-light hover:text-white transition-colors duration-300">Maldives</a></li>
+            <li><a href="#" class="text-slate-500 text-sm font-light hover:text-white transition-colors duration-300">Bali, Indonesia</a></li>
+            <li><a href="#" class="text-slate-500 text-sm font-light hover:text-white transition-colors duration-300">Paris, France</a></li>
+            <li><a href="#" class="text-slate-500 text-sm font-light hover:text-white transition-colors duration-300">Switzerland</a></li>
+            <li><a href="#" class="text-slate-500 text-sm font-light hover:text-white transition-colors duration-300">Sri Lanka</a></li>
+            <li><a href="#" class="text-slate-500 text-sm font-light hover:text-white transition-colors duration-300">Japan</a></li>
+          </ul>
+        </div>
+
+        <!-- Newsletter -->
+        <div>
+          <h4 class="text-xs tracking-[0.2em] uppercase text-slate-400 font-medium mb-6">Newsletter</h4>
+          <p class="text-slate-500 text-sm font-light mb-4">Get the latest travel deals and tips delivered to your inbox.</p>
+          <form id="newsletterForm" class="flex gap-2">
+            <input type="email" required placeholder="Your email" class="flex-1 bg-white/5 border border-white/10 rounded-full px-4 py-2.5 text-xs text-white placeholder-slate-600 focus:outline-none focus:border-blue-500/50 transition-all duration-300">
+            <button type="submit" class="w-10 h-10 rounded-full bg-gradient-ocean flex items-center justify-center hover:scale-110 transition-transform duration-300 flex-shrink-0">
+              <iconify-icon icon="ph:arrow-right" class="text-white text-sm"></iconify-icon>
+            </button>
+          </form>
+        </div>
+      </div>
+    </div>
+
+    <!-- Bottom Bar -->
+    <div class="border-t border-white/5 py-6">
+      <div class="max-w-7xl mx-auto px-6 flex flex-col md:flex-row items-center justify-between gap-4">
+        <p class="text-slate-600 text-xs font-light">&copy; 2024 Thanusha Ridmina Travel. All rights reserved.</p>
+        <div class="flex gap-6">
+          <a href="#" class="text-slate-600 text-xs font-light hover:text-slate-400 transition-colors">Privacy Policy</a>
+          <a href="#" class="text-slate-600 text-xs font-light hover:text-slate-400 transition-colors">Terms of Service</a>
+          <a href="#" class="text-slate-600 text-xs font-light hover:text-slate-400 transition-colors">Cookie Policy</a>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <!-- ==================== BOOKING MODAL ==================== -->
+  <div id="bookingModal" class="fixed inset-0 z-[100] hidden items-center justify-center p-4">
+    <div class="modal-backdrop absolute inset-0" onclick="closeBookingModal()"></div>
+    <div class="relative z-10 w-full max-w-lg glass-card rounded-2xl p-8 md:p-10 animate-scale-in max-h-[90vh] overflow-y-auto" style="background: rgba(20, 20, 50, 0.95); backdrop-filter: blur(20px);">
+      <button onclick="closeBookingModal()" class="absolute top-4 right-4 w-8 h-8 rounded-full bg-white/5 flex items-center justify-center hover:bg-white/10 transition-colors">
+        <iconify-icon icon="ph:x" class="text-lg text-slate-400"></iconify-icon>
+      </button>
+
+      <div class="text-center mb-8">
+        <div class="w-14 h-14 rounded-2xl bg-gradient-ocean flex items-center justify-center mx-auto mb-4">
+          <iconify-icon icon="ph:airplane-tilt-fill" class="text-2xl text-white"></iconify-icon>
+        </div>
+        <h3 class="font-heading text-2xl">Book Your Trip</h3>
+        <p class="text-slate-400 text-sm font-light mt-2" id="modalSubtitle">Fill in the details and we'll get back to you within 24 hours.</p>
+      </div>
+
+      <form id="bookingForm" class="space-y-5">
+        <div>
+          <label class="block text-xs tracking-[0.2em] uppercase text-slate-400 mb-2">Full Name</label>
+          <input type="text" required class="w-full bg-white/5 border border-white/10 rounded-xl px-5 py-3 text-sm text-white placeholder-slate-600 focus:outline-none focus:border-blue-500/50 transition-all" placeholder="Your full name">
+        </div>
+        <div>
+          <label class="block text-xs tracking-[0.2em] uppercase text-slate-400 mb-2">Email</label>
+          <input type="email" required class="w-full bg-white/5 border border-white/10 rounded-xl px-5 py-3 text-sm text-white placeholder-slate-600 focus:outline-none focus:border-blue-500/50 transition-all" placeholder="your@email.com">
+        </div>
+        <div>
+          <label class="block text-xs tracking-[0.2em] uppercase text-slate-400 mb-2">Destination</label>
+          <select class="w-full bg-white/5 border border-white/10 rounded-xl px-5 py-3 text-sm text-white focus:outline-none focus:border-blue-500/50 transition-all appearance-none" id="destinationSelect">
+            <option value="" class="bg-[#1a1a3e]">Select destination</option>
+            <option value="maldives" class="bg-[#1a1a3e]">Maldives</option>
+            <option value="bali" class="bg-[#1a1a3e]">Bali</option>
+            <option value="paris" class="bg-[#1a1a3e]">Paris</option>
+            <option value="switzerland" class="bg-[#1a1a3e]">Switzerland</option>
+            <option value="srilanka" class="bg-[#1a1a3e]">Sri Lanka</option>
+            <option value="japan" class="bg-[#1a1a3e]">Japan</option>
+          </select>
+        </div>
+        <div class="grid grid-cols-2 gap-4">
+          <div>
+            <label class="block text-xs tracking-[0.2em] uppercase text-slate-400 mb-2">Travel Date</label>
+            <input type="date" required class="w-full bg-white/5 border border-white/10 rounded-xl px-5 py-3 text-sm text-white focus:outline-none focus:border-blue-500/50 transition-all">
+          </div>
+          <div>
+            <label class="block text-xs tracking-[0.2em] uppercase text-slate-400 mb-2">Travelers</label>
+            <select class="w-full bg-white/5 border border-white/10 rounded-xl px-5 py-3 text-sm text-white focus:outline-none focus:border-blue-500/50 transition-all appearance-none">
+              <option value="1" class="bg-[#1a1a3e]">1 Person</option>
+              <option value="2" class="bg-[#1a1a3e]" selected>2 People</option>
+              <option value="3" class="bg-[#1a1a3e]">3 People</option>
+              <option value="4" class="bg-[#1a1a3e]">4 People</option>
+              <option value="5+" class="bg-[#1a1a3e]">5+ People</option>
+            </select>
+          </div>
+        </div>
+        <div>
+          <label class="block text-xs tracking-[0.2em] uppercase text-slate-400 mb-2">Special Requests</label>
+          <textarea rows="3" class="w-full bg-white/5 border border-white/10 rounded-xl px-5 py-3 text-sm text-white placeholder-slate-600 focus:outline-none focus:border-blue-500/50 transition-all resize-none" placeholder="Any special requirements..."></textarea>
+        </div>
+        <button type="submit" class="btn-primary w-full"><span class="flex items-center justify-center gap-2"><iconify-icon icon="ph:check-circle-fill"></iconify-icon> Confirm Booking</span></button>
+      </form>
+    </div>
+  </div>
+
+  <!-- ==================== TOAST NOTIFICATION ==================== -->
+  <div id="toastContainer" class="fixed top-24 right-6 z-[110] space-y-3"></div>
+
+  <!-- ==================== BACK TO TOP ==================== -->
+  <button id="backToTop" class="fixed bottom-8 right-8 z-50 w-12 h-12 rounded-full bg-gradient-ocean text-white flex items-center justify-center shadow-lg opacity-0 translate-y-4 pointer-events-none transition-all duration-500 hover:scale-110 hover:shadow-[0_0_20px_rgba(14,165,233,0.4)]" aria-label="Back to top">
+    <iconify-icon icon="ph:arrow-up" class="text-lg"></iconify-icon>
+  </button>
+
+  <!-- ==================== JAVASCRIPT ==================== -->
+  <script>
+    // ==================== THEME TOGGLE ====================
+    const themeToggle = document.getElementById('themeToggle');
+    const body = document.body;
+    let isDark = true;
+
+    themeToggle.addEventListener('click', () => {
+      isDark = !isDark;
+      body.classList.toggle('light-mode', !isDark);
+
+      // Update icon visibility
+      document.querySelector('.theme-icon-dark').classList.toggle('hidden', !isDark);
+      document.querySelector('.theme-icon-light').classList.toggle('hidden', isDark);
+
+      // Update body styles
+      if (isDark) {
+        body.style.background = '#0a0a1a';
+        body.style.color = '#ffffff';
+      } else {
+        body.style.background = '#f8fafc';
+        body.style.color = '#0f172a';
+      }
+
+      // Update glass cards for light mode
+      document.querySelectorAll('.glass-card').forEach(card => {
+        if (!isDark) {
+          card.style.background = 'rgba(255,255,255,0.8)';
+          card.style.borderColor = 'rgba(0,0,0,0.08)';
+        } else {
+          card.style.background = '';
+          card.style.borderColor = '';
+        }
+      });
+
+      // Update text colors for light mode
+      document.querySelectorAll('h1, h2, h3, h4').forEach(el => {
+        el.style.color = isDark ? '' : '#0f172a';
+      });
+      document.querySelectorAll('p, span, li, a, label').forEach(el => {
+        if (!el.classList.contains('stat-number') && !el.closest('.btn-primary') && !el.closest('.btn-outline')) {
+          // Only adjust specific elements
+        }
+      });
+
+      // Simpler approach: toggle a class on body and handle via CSS
+      // Light mode navbar
+      const nav = document.getElementById('navbar');
+      if (!isDark) {
+        nav.querySelectorAll('a, span').forEach(el => {
+          if (el.classList.contains('text-slate-300')) {
+            el.style.color = '#475569';
+          }
+        });
+      } else {
+        nav.querySelectorAll('a, span').forEach(el => {
+          el.style.color = '';
+        });
+      }
+    });
+
+    // ==================== MOBILE MENU ====================
+    const mobileMenuBtn = document.getElementById('mobileMenuBtn');
+    const mobileMenu = document.getElementById('mobileMenu');
+    let menuOpen = false;
+
+    mobileMenuBtn.addEventListener('click', () => {
+      menuOpen = !menuOpen;
+      mobileMenu.classList.toggle('hidden', !menuOpen);
+
+      // Animate hamburger
+      const lines = mobileMenuBtn.querySelectorAll('span');
+      if (menuOpen) {
+        lines[0].style.transform = 'rotate(45deg) translateY(4px)';
+        lines[1].style.opacity = '0';
+        lines[2].style.transform = 'rotate(-45deg) translateY(-4px)';
+        lines[2].style.width = '20px';
+      } else {
+        lines[0].style.transform = '';
+        lines[1].style.opacity = '';
+        lines[2].style.transform = '';
+        lines[2].style.width = '';
+      }
+    });
+
+    // Close mobile menu on link click
+    document.querySelectorAll('.mobile-nav-link').forEach(link => {
+      link.addEventListener('click', () => {
+        menuOpen = false;
+        mobileMenu.classList.add('hidden');
+        const lines = mobileMenuBtn.querySelectorAll('span');
+        lines[0].style.transform = '';
+        lines[1].style.opacity = '';
+        lines[2].style.transform = '';
+        lines[2].style.width = '';
+      });
+    });
+
+    // ==================== HERO CAROUSEL ====================
+    const slides = document.querySelectorAll('.hero-slide');
+    const dots = document.querySelectorAll('.slide-dot');
+    let currentSlide = 0;
+    let slideInterval;
+
+    function goToSlide(index) {
+      slides.forEach(s => s.classList.remove('active'));
+      dots.forEach(d => { d.classList.remove('bg-white/80'); d.classList.add('bg-white/30'); d.style.width = '16px'; });
+
+      slides[index].classList.add('active');
+      dots[index].classList.remove('bg-white/30');
+      dots[index].classList.add('bg-white/80');
+      dots[index].style.width = '32px';
+      currentSlide = index;
+    }
+
+    function nextSlide() {
+      goToSlide((currentSlide + 1) % slides.length);
+    }
+
+    function startSlideshow() {
+      slideInterval = setInterval(nextSlide, 5000);
+    }
+
+    dots.forEach(dot => {
+      dot.addEventListener('click', () => {
+        clearInterval(slideInterval);
+        goToSlide(parseInt(dot.dataset.slide));
+        startSlideshow();
+      });
+    });
+
+    startSlideshow();
+
+    // ==================== TESTIMONIAL SLIDER ====================
+    const track = document.getElementById('testimonialTrack');
+    const testimonials = track.children;
+    const totalTestimonials = testimonials.length;
+    let currentTestimonial = 0;
+    const dotsContainer = document.getElementById('testimonialDots');
+
+    // Create dots
+    for (let i = 0; i < totalTestimonials; i++) {
+      const dot = document.createElement('button');
+      dot.className = `w-2 h-2 rounded-full transition-all duration-300 ${i === 0 ? 'bg-blue-400 w-6' : 'bg-white/30'}`;
+      dot.addEventListener('click', () => goToTestimonial(i));
+      dotsContainer.appendChild(dot);
+    }
+
+    function goToTestimonial(index) {
+      currentTestimonial = index;
+      track.style.transform = `translateX(-${index * 100}%)`;
+
+      // Update dots
+      Array.from(dotsContainer.children).forEach((d, i) => {
+        d.className = `h-2 rounded-full transition-all duration-300 ${i === index ? 'bg-blue-400 w-6' : 'bg-white/30 w-2'}`;
+      });
+    }
+
+    document.getElementById('prevTestimonial').addEventListener('click', () => {
+      goToTestimonial(currentTestimonial > 0 ? currentTestimonial - 1 : totalTestimonials - 1);
+    });
+
+    document.getElementById('nextTestimonial').addEventListener('click', () => {
+      goToTestimonial(currentTestimonial < totalTestimonials - 1 ? currentTestimonial + 1 : 0);
+    });
+
+    // Auto-advance testimonials
+    setInterval(() => {
+      goToTestimonial(currentTestimonial < totalTestimonials - 1 ? currentTestimonial + 1 : 0);
+    }, 6000);
+
+    // ==================== SCROLL REVEAL ====================
+    function revealOnScroll() {
+      const reveals = document.querySelectorAll('.reveal, .reveal-left, .reveal-right, .reveal-scale');
+      const windowHeight = window.innerHeight;
+
+      reveals.forEach(el => {
+        const elementTop = el.getBoundingClientRect().top;
+        const revealPoint = 100;
+
+        if (elementTop < windowHeight - revealPoint) {
+          el.classList.add('active');
+        }
+      });
+    }
+
+    window.addEventListener('scroll', revealOnScroll);
+    window.addEventListener('load', revealOnScroll);
+
+    // ==================== COUNTER ANIMATION ====================
+    let countersAnimated = false;
+    function animateCounters() {
+      if (countersAnimated) return;
+
+      const statNumbers = document.querySelectorAll('.stat-number[data-count]');
+      const firstStat = statNumbers[0];
+
+      if (firstStat) {
+        const rect = firstStat.getBoundingClientRect();
+        if (rect.top < window.innerHeight - 100) {
+          countersAnimated = true;
+          statNumbers.forEach(stat => {
+            const target = parseInt(stat.dataset.count);
+            const duration = 2000;
+            const start = performance.now();
+
+            function update(currentTime) {
+              const elapsed = currentTime - start;
+              const progress = Math.min(elapsed / duration, 1);
+              const eased = 1 - Math.pow(1 - progress, 3); // easeOutCubic
+              const current = Math.floor(eased * target);
+
+              stat.textContent = current.toLocaleString() + (target === 98 ? '%' : '+');
+
+              if (progress < 1) {
+                requestAnimationFrame(update);
+              }
+            }
+            requestAnimationFrame(update);
+          });
+        }
+      }
+    }
+
+    window.addEventListener('scroll', animateCounters);
+
+    // ==================== NAVBAR SCROLL EFFECT ====================
+    const navbar = document.getElementById('navbar');
+    window.addEventListener('scroll', () => {
+      if (window.scrollY > 100) {
+        navbar.style.padding = '0';
+        navbar.style.boxShadow = '0 4px 30px rgba(0,0,0,0.3)';
+      } else {
+        navbar.style.padding = '';
+        navbar.style.boxShadow = '';
+      }
+    });
+
+    // ==================== BACK TO TOP ====================
+    const backToTop = document.getElementById('backToTop');
+    window.addEventListener('scroll', () => {
+      if (window.scrollY > 500) {
+        backToTop.style.opacity = '1';
+        backToTop.style.transform = 'translateY(0)';
+        backToTop.style.pointerEvents = 'auto';
+      } else {
+        backToTop.style.opacity = '0';
+        backToTop.style.transform = 'translateY(16px)';
+        backToTop.style.pointerEvents = 'none';
+      }
+    });
+
+    backToTop.addEventListener('click', () => {
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    });
+
+    // ==================== BOOKING MODAL ====================
+    const bookingModal = document.getElementById('bookingModal');
+
+    function openBookingModal(packageName) {
+      bookingModal.classList.remove('hidden');
+      bookingModal.classList.add('flex');
+      document.body.style.overflow = 'hidden';
+
+      if (packageName) {
+        document.getElementById('modalSubtitle').textContent = `You're booking the ${packageName} package. Fill in your details below.`;
+      }
+
+      // Pre-select destination if package implies one
+      if (packageName === 'Explorer') {
+        document.getElementById('destinationSelect').value = 'srilanka';
+      }
+    }
+
+    function closeBookingModal() {
+      bookingModal.classList.add('hidden');
+      bookingModal.classList.remove('flex');
+      document.body.style.overflow = '';
+    }
+
+    // Close modal with Escape key
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape') closeBookingModal();
+    });
+
+    // ==================== TOAST NOTIFICATION ====================
+    function showToast(message, type = 'success') {
+      const container = document.getElementById('toastContainer');
+      const toast = document.createElement('div');
+      const colors = {
+        success: 'from-teal-500 to-green-500',
+        info: 'from-blue-500 to-purple-500',
+        error: 'from-red-500 to-pink-500'
+      };
+      const icons = {
+        success: 'ph:check-circle-fill',
+        info: 'ph:info-fill',
+        error: 'ph:warning-fill'
+      };
+
+      toast.className = 'toast flex items-center gap-3 px-5 py-4 rounded-xl shadow-2xl min-w-[300px]';
+      toast.style.background = 'rgba(20, 20, 50, 0.95)';
+      toast.style.backdropFilter = 'blur(20px)';
+      toast.style.border = '1px solid rgba(255,255,255,0.1)';
+      toast.innerHTML = `
+        <div class="w-8 h-8 rounded-full bg-gradient-to-r ${colors[type]} flex items-center justify-center flex-shrink-0">
+          <iconify-icon icon="${icons[type]}" class="text-white text-sm"></iconify-icon>
+        </div>
+        <p class="text-sm font-light text-slate-200">${message}</p>
+      `;
+
+      container.appendChild(toast);
+
+      // Auto-remove after 4 seconds
+      setTimeout(() => {
+        toast.style.opacity = '0';
+        toast.style.transform = 'translateX(100px)';
+        toast.style.transition = 'all 0.4s ease';
+        setTimeout(() => toast.remove(), 400);
+      }, 4000);
+    }
+
+    // ==================== FORM HANDLERS ====================
+    document.getElementById('contactForm').addEventListener('submit', (e) => {
+      e.preventDefault();
+      showToast('Message sent successfully! We\'ll get back to you soon.', 'success');
+      e.target.reset();
+    });
+
+    document.getElementById('bookingForm').addEventListener('submit', (e) => {
+      e.preventDefault();
+      closeBookingModal();
+      showToast('Booking confirmed! Check your email for details.', 'success');
+      e.target.reset();
+    });
+
+    document.getElementById('newsletterForm').addEventListener('submit', (e) => {
+      e.preventDefault();
+      showToast('Welcome aboard! You\'re now subscribed.', 'info');
+      e.target.reset();
+    });
+
+    // ==================== CUSTOM CURSOR ====================
+    const cursorDot = document.getElementById('cursorDot');
+    if (window.innerWidth >= 1024) {
+      document.addEventListener('mousemove', (e) => {
+        cursorDot.style.left = e.clientX - 4 + 'px';
+        cursorDot.style.top = e.clientY - 4 + 'px';
+      });
+
+      // Scale cursor on interactive elements
+      document.querySelectorAll('a, button, .gallery-item, .destination-card').forEach(el => {
+        el.addEventListener('mouseenter', () => {
+          cursorDot.style.transform = 'scale(3)';
+          cursorDot.style.opacity = '0.5';
+        });
+        el.addEventListener('mouseleave', () => {
+          cursorDot.style.transform = 'scale(1)';
+          cursorDot.style.opacity = '1';
+        });
+      });
+    }
+
+    // ==================== ACTIVE NAV LINK HIGHLIGHT ====================
+    const sections = document.querySelectorAll('section[id]');
+    window.addEventListener('scroll', () => {
+      let current = '';
+      sections.forEach(section => {
+        const sectionTop = section.offsetTop - 150;
+        if (scrollY >= sectionTop) {
+          current = section.getAttribute('id');
+        }
+      });
+
+      document.querySelectorAll('.nav-link').forEach(link => {
+        link.classList.remove('active', 'text-white');
+        if (link.getAttribute('href') === `#${current}`) {
+          link.classList.add('active', 'text-white');
+        }
+      });
+    });
+
+    // ==================== SMOOTH SCROLL FOR ALL ANCHOR LINKS ====================
+    document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+      anchor.addEventListener('click', function(e) {
+        e.preventDefault();
+        const target = document.querySelector(this.getAttribute('href'));
+        if (target) {
+          target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        }
+      });
+    });
+
+    // ==================== PRELOADER / INITIAL ANIMATION ====================
+    window.addEventListener('load', () => {
+      document.body.style.opacity = '1';
+      revealOnScroll();
+    });
+  </script>
+
+</body>
+</html>
